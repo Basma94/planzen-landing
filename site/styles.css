@@ -1,0 +1,54 @@
+@import "tailwindcss" source("./");
+
+@theme {
+  --color-*: initial;
+  --color-white: #FFFFFF;
+  --color-ground: #D7EEE5;
+  --color-card: #FFFFFF;
+  --color-violet: #6D28FF;
+  --color-tint: #EFE8FF;
+  --color-ink: #0F1A16;
+  --color-ink-2: #46564F;
+  --color-ink-3: #546359;
+  --color-gold: #FFC400;
+  --color-gold-deep: #E8A800;
+  --color-gain: #0B7C4A;
+  --color-field: #F1F4F2;
+  --color-line: #EDF1EF;
+  --color-line-strong: #7F908A;
+  --color-mint: #D6F0E2;
+  --color-lilac: #E7DDFF;
+  --color-sky: #D6E8FB;
+  --color-sand: #FAEBC6;
+  --color-stone: #E3EAE6;
+  --color-peach: #FFDFC9;
+  --color-teal: #CFEBE6;
+  --color-dot: #A3D8C1;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --radius-card: 22px;
+  --radius-tile: 16px;
+  --shadow-card: 0 2px 4px rgba(15, 26, 22, .05), 0 16px 32px -20px rgba(15, 26, 22, .28);
+  --ease-calm: cubic-bezier(.2, .8, .3, 1);
+}
+
+@layer base {
+  /* Light only: "only" keeps a phone's forced dark mode from inverting it. */
+  :root { color-scheme: only light; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-ground); color: var(--color-ink); font-weight: 500; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-violet); outline-offset: 3px; }
+  .on-violet :focus-visible { outline-color: #fff; }
+}
+
+@utility headline { font-weight: 800; letter-spacing: -.035em; line-height: 1.08; text-wrap: balance; }
+@utility overline-label { font-weight: 800; text-transform: uppercase; letter-spacing: .09em; color: var(--color-ink-3); }
+@utility figure { font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
+@utility cta-violet { background: linear-gradient(135deg, #7C46FF, #5A11E0); color: #fff; }
+@utility flip-scene { perspective: 1000px; }
+@utility face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
