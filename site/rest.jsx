@@ -105,7 +105,7 @@ export function Pricing() {
           <Plan name="Monthly" price="$7.99" per="month" look="field" note="Full access · 1 free partner seat · iOS & Android" />
           <Plan name="Annual" price="$59" per="year" badge="Save 38%" note="$4.92/month billed annually · 1 free partner seat · Any currency" />
         </div>
-        <p className="mt-8 text-center text-[14.5px] text-ink-3">Localized pricing available in the App Store and Google Play. Cancel anytime.</p>
+        <p className="mt-8 text-center text-[14.5px] text-ink-3">Prices in US dollars. Cancel anytime.</p>
       </div>
     </section>
   );
