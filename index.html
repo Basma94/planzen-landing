@@ -1190,5 +1190,21 @@ footer a { color: var(--ink-2); font-size: .88rem; }
 })();
 </script>
 
+<script>
+/* The name of the link somebody came by goes on with them to the app, so a Reel
+   can be told from a carousel. Nothing is kept or sent from here. */
+(() => {
+  const here = new URLSearchParams(location.search), utm = new URLSearchParams();
+  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) if (here.get(k)) utm.set(k, here.get(k).slice(0, 100));
+  if (!utm.get("utm_source")) utm.set("utm_source", "landing");
+  for (const a of document.querySelectorAll('a[href^="https://planzen-app.com/"], a[href^="https://play.google.com/"]')) {
+    const to = new URL(a.href);
+    if (to.hostname === "play.google.com") to.searchParams.set("referrer", utm.toString());
+    else for (const [k, v] of utm) to.searchParams.set(k, v);
+    a.href = to.href;
+  }
+})();
+</script>
+
 </body>
 </html>
