@@ -1,17 +1,21 @@
 import { useId } from "react";
 import { Rider, curvePath } from "./motion.jsx";
 
-/* The mark, from the app's own geometry. On violet the letter turns white and its ring violet. */
-export function Mark({ size = 40, reversed = false }) {
+/* The mark, from the app's own geometry and violet gradient. On violet it sits on a white tile. */
+export function Mark({ size = 40 }) {
   const id = useId();
-  const p = reversed ? "#FFFFFF" : "#6D28FF";
-  const ring = reversed ? "#6D28FF" : "#FFFFFF";
+  const p = `url(#${id})`;
   return (
     <svg width={size * 0.66} height={size} viewBox="48 22 160 214" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <g id={id}>
+      <defs>
+        <linearGradient id={id} x1="50" y1="234" x2="205" y2="31" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#8B5CFF" /><stop offset=".5" stopColor="#6D28FF" /><stop offset="1" stopColor="#5A11E0" />
+        </linearGradient>
+      </defs>
+      <g>
         <rect x="50" y="24" width="40" height="210" rx="20" fill={p} />
         <circle cx="131" cy="105" r="74" fill={p} />
-        <circle cx="131" cy="105" r="48" fill={ring} />
+        <circle cx="131" cy="105" r="48" fill="#FFFFFF" />
         <path d="M131 105 L186 66 M131 105 L176 152" stroke={p} strokeWidth="9" />
         <circle cx="131" cy="105" r="32" fill={p} />
         <circle cx="131" cy="105" r="25" fill="#FFC400" />
@@ -27,7 +31,7 @@ export function Mark({ size = 40, reversed = false }) {
 export function Lockup({ size = 40, reversed = false, className = "" }) {
   return (
     <span className={`inline-flex items-center ${className}`} style={{ gap: size * 0.26 }}>
-      <Mark size={size} reversed={reversed} />
+      {reversed ? <span className="grid place-items-center rounded-[26%] bg-white" style={{ width: size, height: size }}><Mark size={size * 0.7} /></span> : <Mark size={size} />}
       <span className="figure" style={{ fontSize: size * 0.72, color: reversed ? "#fff" : undefined }}>Planzen</span>
     </span>
   );
