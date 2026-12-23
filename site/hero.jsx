@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { m, useScroll, useTransform } from "framer-motion";
-import { Badge, Lockup, Scene } from "./art.jsx";
+import { Badge, Lockup, Scene, Zenni } from "./art.jsx";
 import { useStill, useTravel } from "./motion.jsx";
 import { Bar, Button, Card, Overline, Paid, Pill, SmallCap, Tile, useLinks } from "./ui.jsx";
 
@@ -61,7 +61,7 @@ export function Hero() {
 
         <div className="relative mx-auto w-full max-w-[470px] pb-[76px] pt-[112px] [perspective:1200px]">
           <m.div style={{ y: bubble }} className="absolute right-0 top-0 z-10 w-[min(82%,300px)] rounded-[16px_16px_16px_4px] bg-tint px-5 py-4 shadow-card lg:-right-6">
-            <SmallCap className="!text-violet">Advisor</SmallCap>
+            <div className="flex items-center gap-2"><Zenni /><p className="text-[15px] font-extrabold text-violet">Zenni</p></div>
             <p className="mt-1 text-[16px] leading-snug">$1,134 left for the next 12 days — calmly on pace.</p>
           </m.div>
           <m.div style={{ y: main, rotateX: tilt }}>
