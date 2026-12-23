@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
-import { Badge, Icon, Scene } from "./art.jsx";
+import { Badge, Icon, Scene, Zenni } from "./art.jsx";
 import { CALM, Rider, curvePath, useTravel } from "./motion.jsx";
 import { Bar, Card, Overline, Paid, Pill, SmallCap, Tile } from "./ui.jsx";
 
@@ -107,7 +107,7 @@ function Advisor({ tab }) {
   const shown = open === tab;
   return (
     <div className="rounded-[16px_16px_16px_4px] bg-tint px-5 py-5 shadow-card sm:px-6" aria-live="polite">
-      <SmallCap className="!text-violet">Advisor</SmallCap>
+      <div className="flex items-center gap-2"><Zenni /><p className="text-[15px] font-extrabold text-violet">Zenni</p></div>
       <AnimatePresence mode="wait" initial={false}>
         <m.div key={tab + shown} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: CALM }}>
           <p className="mt-2 text-[16.5px] leading-normal">{shown ? more : line}</p>
@@ -147,7 +147,7 @@ export function Live() {
         <div className="mx-auto max-w-[940px] text-center">
           <Overline>Try it live</Overline>
           <h2 className="headline mt-4 text-[clamp(34px,8.5vw,56px)]">Clutter in. Calm out.</h2>
-          <p className="mx-auto mt-5 max-w-[48em] text-[17px] leading-normal text-ink-2 sm:text-[19px]">Swipe bills to paid, check your pace, or ask the built-in advisor — zero spreadsheets.</p>
+          <p className="mx-auto mt-5 max-w-[48em] text-[17px] leading-normal text-ink-2 sm:text-[19px]">Swipe bills to paid, check your pace, or ask Zenni, the built-in advisor — zero spreadsheets.</p>
         </div>
 
         <div className="mt-8 grid items-center gap-x-10 gap-y-6 lg:mt-12 lg:grid-cols-[1fr_minmax(0,500px)_1fr]">
