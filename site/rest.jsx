@@ -134,7 +134,7 @@ export function Questions() {
 
 const C_ARC = [[38, 60], [46, 78], [60, 76], [65, 14]];
 export function Closing() {
-  const { download } = useLinks();
+  const { app, download } = useLinks();
   const ref = useRef(null), travel = useTravel(ref, ["start end", "end end"]);
   return (
     <footer ref={ref} className="on-violet relative">
@@ -147,7 +147,10 @@ export function Closing() {
       <div className="relative mx-auto max-w-[1100px] px-5 pb-8 pt-28 sm:px-8 lg:pt-44">
         <div className="flex flex-col items-start justify-between gap-9 md:flex-row md:items-center">
           <div><Lockup size={76} reversed /><p className="mt-5 text-[22px] font-bold text-white">Plan Smart. Stay Zen.</p></div>
-          <Button look="lift" href={download} className="!min-h-[62px] !px-9 !text-[19px] max-sm:w-full">Download Planzen</Button>
+          <div className="flex flex-col gap-3 max-sm:w-full sm:flex-row md:flex-col lg:flex-row">
+            <Button look="lift" href={download} className="!min-h-[62px] !px-8 !text-[18px]">Get it on Google Play</Button>
+            <Button look="clear" href={app} className="!min-h-[62px] !px-8 !text-[18px]">Use it on iPhone or web</Button>
+          </div>
         </div>
         <nav className="mt-20 flex flex-wrap gap-x-8 gap-y-1 lg:mt-28" aria-label="Footer">
           {[["Privacy policy", "https://planzen-app.com/privacy"], ["Terms", "https://planzen-app.com/terms"], ["Support", "mailto:support@planzen-app.com"]].map(([t, href]) => (

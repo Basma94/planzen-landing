@@ -2,11 +2,12 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { Icon } from "./art.jsx";
 
 /*
- * Where the buttons go. Both open Planzen in the browser, which works on any
- * phone today. Once the Google Play listing is live, set DOWNLOAD to it.
+ * Where the buttons go: Planzen in the browser, which works on any phone, and
+ * the Android app on Google Play. There is no App Store listing yet, so
+ * wherever DOWNLOAD is offered, APP is offered beside it.
  */
 const APP = "https://planzen-app.com/";
-const DOWNLOAD = APP;
+const DOWNLOAD = "https://play.google.com/store/apps/details?id=app.planzen";
 
 /* The name of the link somebody came by goes on with them to the app, so a Reel
    can be told from a carousel. Nothing is kept or sent from here. */
@@ -31,6 +32,7 @@ const LOOK = {
   violet: "cta-violet shadow-[0_10px_24px_-12px_rgba(90,17,224,.7)] hover:brightness-110",
   white: "bg-card text-ink border-[1.5px] border-line-strong hover:border-ink",
   field: "bg-field text-ink hover:bg-stone",
+  clear: "border-[1.5px] border-white text-white hover:bg-white/10",
   lift: "bg-card text-violet shadow-[0_14px_30px_-14px_rgba(15,26,22,.6)] hover:bg-tint",
 };
 export const Button = ({ look = "violet", size = "lg", className = "", ...rest }) => (
