@@ -64,7 +64,7 @@ const Field = ({ id, label, hint, ...rest }) => (
 const GUIDES = [
   {
     slug: "budget-app-no-bank-login",
-    title: "Budget App With No Bank Login: How It Works | Planzen",
+    title: "Budget App Without Linking a Bank Account | Planzen",
     description: "You can budget without linking a bank account. See how a manual budget works, what you give up, and how to keep it quick.",
     h1: "A budget app that never asks for your bank login",
     lead: "You don’t need to link a bank account to run a good budget. You need three things: what comes in, what has to go out, and what’s left. Planzen works from those, and has no bank connection at all.",
