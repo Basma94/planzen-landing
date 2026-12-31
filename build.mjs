@@ -23,7 +23,10 @@ const { html, DESCRIPTION, FAQ, TITLE } = await import(`${pathToFileURL(`${tmp}/
 const css = readFileSync(`${tmp}/style.css`, "utf8").trim();
 const js = readFileSync(`${tmp}/client.js`, "utf8").trim().replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const PLAY = "https://play.google.com/store/apps/details?id=app.planzen";
 const SITE = "https://planzen-app.com", PAGE = `${SITE}/landing`, org = { "@id": `${SITE}/#organization` };
+
+const offers = [["Monthly", "7.99"], ["Annual", "59.00"]].map(([name, price]) => ({ "@type": "Offer", name, price, priceCurrency: "USD", url: `${PAGE}#pricing` }));
 
 const data = { "@context": "https://schema.org", "@graph": [
   { "@type": "Organization", ...org, name: "Planzen", url: `${SITE}/`, logo: `${SITE}/icons/icon-512.png`, email: "support@planzen-app.com" },
@@ -31,7 +34,9 @@ const data = { "@context": "https://schema.org", "@graph": [
   { "@type": "WebPage", "@id": `${PAGE}#page`, url: PAGE, name: TITLE, description: DESCRIPTION, inLanguage: "en", isPartOf: { "@id": `${SITE}/#website` }, primaryImageOfPage: `${SITE}/og.png` },
   { "@type": "WebApplication", "@id": `${SITE}/#app`, name: "Planzen", url: `${SITE}/`, description: DESCRIPTION, applicationCategory: "FinanceApplication", operatingSystem: "Any",
     browserRequirements: "A modern web browser", image: `${SITE}/og.png`, publisher: org,
-    offers: [["Monthly", "7.99"], ["Annual", "59.00"]].map(([name, price]) => ({ "@type": "Offer", name, price, priceCurrency: "USD", url: `${PAGE}#pricing` })) },
+    offers },
+  { "@type": "MobileApplication", "@id": `${SITE}/#android`, name: "Planzen", url: PLAY, installUrl: PLAY, description: DESCRIPTION, applicationCategory: "FinanceApplication", operatingSystem: "ANDROID",
+    image: `${SITE}/icons/icon-512.png`, publisher: org, offers },
   { "@type": "FAQPage", "@id": `${PAGE}#faq`, mainEntity: FAQ.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
 ] };
 
