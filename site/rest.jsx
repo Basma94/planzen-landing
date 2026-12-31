@@ -153,7 +153,8 @@ export function Closing() {
           </div>
         </div>
         <nav className="mt-20 flex flex-wrap gap-x-8 gap-y-1 lg:mt-28" aria-label="Footer">
-          {[["Privacy policy", "https://planzen-app.com/privacy"], ["Terms", "https://planzen-app.com/terms"], ["Support", "mailto:support@planzen-app.com"]].map(([t, href]) => (
+          {[["Daily budget calculator", "https://planzen-app.com/daily-budget-calculator"], ["Budgeting with no bank login", "https://planzen-app.com/budget-app-no-bank-login"], ["Budgeting as a couple", "https://planzen-app.com/budget-app-for-couples"],
+            ["Privacy policy", "https://planzen-app.com/privacy"], ["Terms", "https://planzen-app.com/terms"], ["Support", "mailto:support@planzen-app.com"]].map(([t, href]) => (
             <a key={t} href={href} className="inline-flex min-h-[44px] items-center rounded text-[15px] font-semibold text-tint underline-offset-4 hover:underline">{t}</a>
           ))}
         </nav>
