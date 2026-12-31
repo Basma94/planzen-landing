@@ -1,27 +1,18 @@
-import { useId } from "react";
 import { Rider, curvePath } from "./motion.jsx";
 
-/* The mark, from the app's own geometry and violet gradient. On violet it sits on a white tile. */
+/* The mark, approved 31 December 2026: a flat violet P around a gold coin. On violet it sits on a white tile. */
 export function Mark({ size = 40 }) {
-  const id = useId();
-  const p = `url(#${id})`;
   return (
-    <svg width={size * 0.66} height={size} viewBox="48 22 160 214" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <defs>
-        <linearGradient id={id} x1="50" y1="234" x2="205" y2="31" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#8B5CFF" /><stop offset=".5" stopColor="#6D28FF" /><stop offset="1" stopColor="#5A11E0" />
-        </linearGradient>
-      </defs>
-      <g>
-        <rect x="50" y="24" width="40" height="210" rx="20" fill={p} />
-        <circle cx="131" cy="105" r="74" fill={p} />
-        <circle cx="131" cy="105" r="48" fill="#FFFFFF" />
-        <path d="M131 105 L186 66 M131 105 L176 152" stroke={p} strokeWidth="9" />
-        <circle cx="131" cy="105" r="32" fill={p} />
-        <circle cx="131" cy="105" r="25" fill="#FFC400" />
-        <g transform="translate(131 105) scale(.76)" fill="none" stroke="#0F1A16" strokeWidth="5" strokeLinecap="round">
-          <path d="M0 -21 L0 21" />
-          <path d="M11 -10.5 C11 -16 6 -19 0 -19 C-6.5 -19 -11 -15.5 -11 -10.5 C-11 -5.5 -6.5 -3.5 0 -1.5 C6.5 .5 11 2.5 11 7.5 C11 12.5 6.5 16 0 16 C-6.5 16 -11 13 -11 7.5" />
+    <svg width={size * 0.77} height={size} viewBox="411 239 1226 1592" aria-hidden="true">
+      <path fill="#6B25FF" d="M411 846A613 607 0 1 1 840 1425V1515A316 316 0 0 1 524 1831H451A40 40 0 0 1 411 1791Z" />
+      <g transform="translate(1024 846) scale(8.9167)">
+        <circle r="48" fill="#FFFFFF" />
+        <path d="M0 0L55-39M0 0L45 47" stroke="#6B25FF" strokeWidth="9" />
+        <circle r="32" fill="#6B25FF" />
+        <circle r="26" fill="#FFC400" />
+        <g transform="scale(.8)" fill="none" stroke="#0F1A16" strokeWidth="5.6" strokeLinecap="round">
+          <path d="M0-21V21" />
+          <path d="M11-10.5C11-16 6-19 0-19c-6.5 0-11 3.5-11 8.5s4.5 7 11 9 11 4 11 9-4.5 8.5-11 8.5-11-3-11-5.5" />
         </g>
       </g>
     </svg>
