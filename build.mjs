@@ -7,7 +7,7 @@
  *   npm run check     fails if index.html is not what the source builds
  */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { build } from "esbuild";
@@ -19,7 +19,7 @@ await build({ ...common, entryPoints: [`${root}/site/client.jsx`], outfile: `${t
 await build({ ...common, entryPoints: [`${root}/site/server.jsx`], outfile: `${tmp}/server.mjs`, platform: "node", format: "esm", packages: "external" });
 execFileSync(`${root}/node_modules/.bin/tailwindcss`, ["-i", `${root}/site/styles.css`, "-o", `${tmp}/style.css`, "--minify"], { cwd: root, stdio: ["ignore", "ignore", "inherit"] });
 
-const { html, DESCRIPTION, FAQ, TITLE } = await import(`${pathToFileURL(`${tmp}/server.mjs`)}?${Date.now()}`);
+const { html, guides, DESCRIPTION, FAQ, TITLE } = await import(`${pathToFileURL(`${tmp}/server.mjs`)}?${Date.now()}`);
 const css = readFileSync(`${tmp}/style.css`, "utf8").trim();
 const js = readFileSync(`${tmp}/client.js`, "utf8").trim().replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -81,11 +81,51 @@ const page = `<!doctype html>
 </body>
 </html>
 `;
-const out = `${root}/index.html`;
-if (process.argv.includes("--check")) {
-  if (readFileSync(out, "utf8") !== page) { console.error("index.html is out of date: run npm run build"); process.exit(1); }
-  console.log("index.html is up to date");
-} else {
-  writeFileSync(out, page);
-  console.log(`index.html, ${Math.round(page.length / 1024)} KB`);
+/* The search pages, one small file each: served at planzen-app.com/<slug>. */
+const guidePage = (g) => {
+  const url = `${SITE}/${g.slug}`;
+  const about = { "@context": "https://schema.org", "@type": g.script ? "WebApplication" : "WebPage", name: g.title, url, description: g.description, inLanguage: "en", publisher: { "@type": "Organization", name: "Planzen", url: `${SITE}/` },
+    ...(g.script ? { applicationCategory: "FinanceApplication", operatingSystem: "Any", isAccessibleForFree: true } : {}) };
+  return `<!doctype html>
+<!-- Built from site/guides.jsx by "npm run build". Change it there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(g.title)}</title>
+<meta name="description" content="${esc(g.description)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#D7EEE5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Planzen">
+<meta property="og:title" content="${esc(g.title)}">
+<meta property="og:description" content="${esc(g.description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${SITE}/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${SITE}/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>${css}</style>
+<script type="application/ld+json">${JSON.stringify(about).replace(/</g, "\\u003c")}</script>
+</head>
+<body>
+${g.html}
+${g.script ? `<script>${g.script}</script>\n` : ""}</body>
+</html>
+`;
+};
+mkdirSync(`${root}/guides`, { recursive: true });
+const files = [["index.html", page], ...guides().map((g) => [`guides/${g.slug}.html`, guidePage(g)])];
+for (const [name, text] of files) {
+  if (!process.argv.includes("--check")) {
+    writeFileSync(`${root}/${name}`, text);
+    console.log(`${name}, ${Math.round(text.length / 1024)} KB`);
+  } else if (!existsSync(`${root}/${name}`) || readFileSync(`${root}/${name}`, "utf8") !== text) {
+    console.error(`${name} is out of date: run npm run build`); process.exit(1);
+  }
 }
