@@ -52,7 +52,7 @@ export function Hero() {
         <div>
           <Overline>Personal budgeting · Any currency</Overline>
           <h1 className="headline mt-5 text-[clamp(27px,8.7vw,60px)] lg:whitespace-nowrap lg:text-[clamp(44px,4.15vw,58px)]"><span className="block">Plan your money.</span> <span className="block">Before you spend it.</span></h1>
-          <p className="mt-6 max-w-[31em] text-[18px] leading-normal text-ink-2 sm:text-[20px]">Your whole month on one calm screen — no bank login required, works on iOS and Android.</p>
+          <p className="mt-6 max-w-[31em] text-[18px] leading-normal text-ink-2 sm:text-[20px]">Your whole month on one calm screen — no bank login required, works on Android and the web.</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
             <Button href={app}>Start 30-day free trial</Button>
             <Button look="white" href="#live">Try live demo</Button>
