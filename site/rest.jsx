@@ -102,7 +102,7 @@ export function Pricing() {
           <p className="mx-auto mt-5 max-w-[36em] text-[17px] leading-normal text-ink-2 sm:text-[19px]">No bank-data selling, no surprise upsells. Works in any currency.</p>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:gap-10">
-          <Plan name="Monthly" price="$7.99" per="month" look="field" note="Full access · 1 free partner seat · iOS & Android" />
+          <Plan name="Monthly" price="$7.99" per="month" look="field" note="Full access · 1 free partner seat · Android & web" />
           <Plan name="Annual" price="$59" per="year" badge="Save 38%" note="$4.92/month billed annually · 1 free partner seat · Any currency" />
         </div>
         <p className="mx-auto mt-8 max-w-[36em] text-center leading-relaxed text-[14.5px] text-ink-3">Planzen has one plan, paid monthly or yearly. There is no free plan after the 30 days. Prices in US dollars. Cancel anytime.</p>
